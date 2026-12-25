@@ -798,6 +798,7 @@ function showView(viewName) {
 // WebSocket Connection
 function createOrJoinRoom(code) {
   const protocol = getWebSocketProtocol();
+  const host = getWebSocketHost();
   const playerIdParam = state.playerId ? `&player_id=${encodeURIComponent(state.playerId)}` : '';
   const roundsParam = state.settings?.rounds_count ? `&rounds_count=${encodeURIComponent(state.settings.rounds_count)}` : '';
   const countdownParam = state.settings?.countdown_seconds ? `&countdown_seconds=${encodeURIComponent(state.settings.countdown_seconds)}` : '';
