@@ -18,7 +18,7 @@ Part of the traditional Mexican parlor games collection alongside **Canicas Mexi
 
 1. **Classic Notebook & Fiesta Design System**:
    - 📓 **Cuaderno Escolar (Default)**: Authentic blue horizontal rules, red margin guide, spiral/tape borders, and pencil aesthetics.
-   - 🇲🇽 **Feria Mexicana / Papel Picado**: Vibrant carnival colors with traditional festive top banner.
+   - 🇲🇽 **Feria Mexicana / Papel Picado**: Bright carnival colors with traditional festive top banner.
    - 🏺 **Talavera Poblana**: Deep cobalt blue and ceramic gold ornamentation.
 
 2. **Real-Time Multiplayer & Mexican Bot Opponents**:

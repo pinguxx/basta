@@ -192,7 +192,7 @@
         link.innerHTML = `
           <span class="feria-bridge-icon" aria-hidden="true">🎪</span>
           <span class="feria-bridge-label">Volver a la Feria</span>
-          ${playerName ? `<span class="feria-bridge-player-pill">${playerAvatar} ${escapeHtml(playerName)}</span>` : ''}
+          ${playerName ? `<span class="feria-bridge-player-pill">${escapeHtml(playerAvatar)} ${escapeHtml(playerName)}</span>` : ''}
         `;
       } else {
         link.title = 'Explorar la colección completa de Juegos Tradicionales Mexicanos en La Feria';

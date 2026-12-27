@@ -19,7 +19,11 @@ use game::Room;
 use models::{ClientMessage, GamePhase, GameSettings, ServerMessage};
 use rand::prelude::*;
 use serde::Deserialize;
-use std::{collections::HashMap, net::SocketAddr, path::Path, sync::Arc, time::Duration};
+use std::collections::HashMap;
+use std::net::SocketAddr;
+use std::path::Path;
+use std::sync::Arc;
+use std::time::Duration;
 use tokio::sync::{mpsc, RwLock};
 use tower_http::services::ServeDir;
 
@@ -136,8 +140,27 @@ fn build_app(state: AppState, public_dir: &Path) -> Router {
             state.clone(),
             static_cache_headers,
         ))
+        .layer(middleware::from_fn(security_headers))
         .layer(tower_http::cors::CorsLayer::permissive())
         .with_state(state)
+}
+
+async fn security_headers(req: Request, next: Next) -> Response {
+    let mut res = next.run(req).await;
+    let headers = res.headers_mut();
+    headers.insert(
+        header::X_CONTENT_TYPE_OPTIONS,
+        HeaderValue::from_static("nosniff"),
+    );
+    headers.insert(
+        header::X_FRAME_OPTIONS,
+        HeaderValue::from_static("SAMEORIGIN"),
+    );
+    headers.insert(
+        header::REFERRER_POLICY,
+        HeaderValue::from_static("strict-origin-when-cross-origin"),
+    );
+    res
 }
 
 async fn static_cache_headers(State(state): State<AppState>, req: Request, next: Next) -> Response {
@@ -228,7 +251,8 @@ async fn ws_handler(
     Query(query): Query<WsQuery>,
     State(state): State<AppState>,
 ) -> Response {
-    ws.on_upgrade(move |socket| handle_socket(socket, query, state))
+    ws.max_message_size(64 * 1024)
+        .on_upgrade(move |socket| handle_socket(socket, query, state))
 }
 
 async fn handle_socket(socket: WebSocket, query: WsQuery, state: AppState) {
@@ -666,6 +690,27 @@ mod tests {
                     .get(header::EXPIRES)
                     .and_then(|v| v.to_str().ok()),
                 Some("0"),
+                "path {path}"
+            );
+            assert_eq!(
+                res.headers()
+                    .get(header::X_CONTENT_TYPE_OPTIONS)
+                    .and_then(|v| v.to_str().ok()),
+                Some("nosniff"),
+                "path {path}"
+            );
+            assert_eq!(
+                res.headers()
+                    .get(header::X_FRAME_OPTIONS)
+                    .and_then(|v| v.to_str().ok()),
+                Some("SAMEORIGIN"),
+                "path {path}"
+            );
+            assert_eq!(
+                res.headers()
+                    .get(header::REFERRER_POLICY)
+                    .and_then(|v| v.to_str().ok()),
+                Some("strict-origin-when-cross-origin"),
                 "path {path}"
             );
 

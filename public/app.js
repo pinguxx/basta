@@ -976,7 +976,7 @@ function renderLobby() {
       row.className = 'player-item';
       row.innerHTML = `
         <div class="player-info">
-          <span class="player-avatar">${p.avatar}</span>
+          <span class="player-avatar">${escapeHTML(p.avatar)}</span>
           <span class="player-name">${escapeHTML(p.name)}</span>
           ${p.is_bot ? '<span class="player-badge">BOT</span>' : ''}
           ${p.is_host ? '<span class="player-badge" style="background:#f59e0b">ANFITRIÓN</span>' : ''}
@@ -1043,16 +1043,16 @@ function renderActiveRound() {
 
     row.innerHTML = `
       <div class="category-row-label">
-        <span class="cat-title">${cat.icon} ${escapeHTML(cat.name)}</span>
-        <span class="cat-check ${hasValidLetter ? 'visible' : ''}" id="check-${cat.id}">✓ Correcta</span>
+        <span class="cat-title">${escapeHTML(cat.icon)} ${escapeHTML(cat.name)}</span>
+        <span class="cat-check ${hasValidLetter ? 'visible' : ''}" id="check-${escapeHTML(cat.id)}">✓ Correcta</span>
       </div>
       <div class="category-input-wrap">
-        <span class="cat-letter-prefix">${state.currentLetter}</span>
+        <span class="cat-letter-prefix">${escapeHTML(state.currentLetter)}</span>
         <input 
           type="text" 
           class="category-input" 
-          id="input-cat-${cat.id}" 
-          data-cat="${cat.id}"
+          id="input-cat-${escapeHTML(cat.id)}" 
+          data-cat="${escapeHTML(cat.id)}"
           placeholder="${escapeHTML(placeholderVal)}" 
           value="${escapeHTML(val)}"
           autocomplete="off"
@@ -1226,7 +1226,7 @@ function renderReview() {
       answersHTML += `
         <div class="review-answer-row">
           <div class="player-word-box">
-            <span class="player-avatar">${p.avatar}</span>
+            <span class="player-avatar">${escapeHTML(p.avatar)}</span>
             <div>
               <div class="review-word ${!pEval.word ? 'empty' : ''}">${pEval.word ? escapeHTML(pEval.word) : '(en blanco)'} ${statusBadge}</div>
               <small style="color:var(--text-muted)">${escapeHTML(p.name)}</small>
@@ -1236,8 +1236,8 @@ function renderReview() {
             <span class="points-pill ${ptsClass}">+${pEval.points} pts</span>
             ${p.id !== state.playerId ? `
               <div class="vote-buttons">
-                <button class="btn-vote ${myVote === 1 ? 'active-up' : ''}" onclick="voteAnswer('${p.id}', '${cat.id}', true)">👍</button>
-                <button class="btn-vote ${myVote === -1 ? 'active-down' : ''}" onclick="voteAnswer('${p.id}', '${cat.id}', false)">👎</button>
+                <button class="btn-vote ${myVote === 1 ? 'active-up' : ''}" onclick="voteAnswer('${escapeHTML(p.id)}', '${escapeHTML(cat.id)}', true)">👍</button>
+                <button class="btn-vote ${myVote === -1 ? 'active-down' : ''}" onclick="voteAnswer('${escapeHTML(p.id)}', '${escapeHTML(cat.id)}', false)">👎</button>
               </div>
             ` : ''}
           </div>
@@ -1246,7 +1246,7 @@ function renderReview() {
     });
 
     catCard.innerHTML = `
-      <div class="review-cat-title">${cat.icon} ${escapeHTML(cat.name)}</div>
+      <div class="review-cat-title">${escapeHTML(cat.icon)} ${escapeHTML(cat.name)}</div>
       <div class="review-answers-list">${answersHTML}</div>
     `;
     grid.appendChild(catCard);
@@ -1281,7 +1281,7 @@ function renderGameOver() {
       ${sorted[1] ? `
         <div class="podium-step p2">
           <div class="podium-player">
-            <div class="podium-avatar">${sorted[1].avatar}</div>
+            <div class="podium-avatar">${escapeHTML(sorted[1].avatar)}</div>
             <div class="podium-name">${escapeHTML(sorted[1].name)}</div>
             <div class="podium-pts">${sorted[1].total_score} pts</div>
           </div>
@@ -1291,7 +1291,7 @@ function renderGameOver() {
       ${sorted[0] ? `
         <div class="podium-step p1">
           <div class="podium-player">
-            <div class="podium-avatar">${sorted[0].avatar}</div>
+            <div class="podium-avatar">${escapeHTML(sorted[0].avatar)}</div>
             <div class="podium-name">${escapeHTML(sorted[0].name)} 👑</div>
             <div class="podium-pts">${sorted[0].total_score} pts</div>
           </div>
@@ -1301,7 +1301,7 @@ function renderGameOver() {
       ${sorted[2] ? `
         <div class="podium-step p3">
           <div class="podium-player">
-            <div class="podium-avatar">${sorted[2].avatar}</div>
+            <div class="podium-avatar">${escapeHTML(sorted[2].avatar)}</div>
             <div class="podium-name">${escapeHTML(sorted[2].name)}</div>
             <div class="podium-pts">${sorted[2].total_score} pts</div>
           </div>
@@ -2065,7 +2065,7 @@ function normalizeLetter(c) {
 
 function escapeHTML(str) {
   if (!str) return '';
-  return str.replace(/[&<>'"]/g, tag => ({
+  return String(str).replace(/[&<>'"]/g, tag => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
