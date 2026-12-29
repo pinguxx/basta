@@ -742,13 +742,33 @@ function bindUIEvents() {
 function setupURLParameters() {
   const params = new URLSearchParams(window.location.search);
   const room = params.get('room');
+  const urlPlayer = (params.get('player') || params.get('name') || '').trim();
+  const urlAvatar = (params.get('avatar') || '').trim();
+  const autoJoin = params.get('auto') === '1';
+
+  if (urlPlayer) {
+    const nameInput = document.getElementById('input-player-name');
+    if (nameInput) nameInput.value = urlPlayer;
+    state.playerName = urlPlayer;
+  }
+  if (urlAvatar) {
+    state.playerAvatar = urlAvatar;
+  }
   if (room) {
+    const cleanCode = room.trim().toUpperCase();
     const tabJoin = document.getElementById('tab-join');
     if (tabJoin) tabJoin.click();
     const inputCode = document.getElementById('input-room-code');
-    if (inputCode) inputCode.value = room.toUpperCase();
+    if (inputCode) inputCode.value = cleanCode;
+    if (autoJoin) {
+      state.playerName = state.playerName || 'Jugador';
+      state.roomCode = cleanCode;
+      createOrJoinRoom(cleanCode);
+      return true;
+    }
     document.getElementById('input-player-name')?.focus();
   }
+  return false;
 }
 
 function updateThemeButtonLabel(theme) {
