@@ -385,14 +385,12 @@ function initApp() {
 
   if (urlRoom && savedSession && savedSession.roomCode && urlRoom.toUpperCase() !== savedSession.roomCode.toUpperCase()) {
     clearSavedSession();
-    setupURLParameters();
-    showView('welcome');
+    if (!setupURLParameters()) showView('welcome');
   } else if (savedSession && savedSession.roomCode && savedSession.playerName) {
     console.log('Restoring existing game session:', savedSession.roomCode, savedSession.phase);
     restoreGameSession(savedSession);
   } else {
-    setupURLParameters();
-    showView('welcome');
+    if (!setupURLParameters()) showView('welcome');
   }
 }
 
